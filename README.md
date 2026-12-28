@@ -28,7 +28,7 @@ pnpm install
 SAMPLE_MODE=1 pnpm dev   # canned answers, no accounts, no cost
 ```
 
-For real answers, link a Vercel project with AI Gateway credit, run `vercel env pull`, and start it without `SAMPLE_MODE`. Settings are listed in [.env.example](.env.example).
+For real answers, link a Vercel project with AI Gateway credit (the account needs a card on file, or every AI call is refused), run `vercel env pull`, and start it without `SAMPLE_MODE`. Settings are listed in [.env.example](.env.example).
 
 ```bash
 pnpm test                                        # scoring and address-safety tests

@@ -8,7 +8,7 @@ import { ENGINES, QUESTION_COUNT, RUNS, TOTAL_ANSWERS, type Answer, type CheckEv
 
 export const maxDuration = 300;
 
-// 45 answers in three waves, each at most 80 seconds, fits inside maxDuration.
+// 45 answers in three waves, each at most 95 seconds, fits inside maxDuration.
 const AT_ONCE = 15;
 const ENOUGH_ANSWERS = Math.ceil(TOTAL_ANSWERS * 0.6);
 

@@ -7,10 +7,12 @@ import * as sample from './sample.ts';
 import { QUESTION_COUNT, type Answer, type Engine, type Source } from './types.ts';
 
 export const MODELS: Record<Engine, string> = {
-  chatgpt: process.env.CHATGPT_MODEL || 'openai/gpt-6-luna',
+  chatgpt: process.env.CHATGPT_MODEL || 'openai/gpt-6.2-sol',
   claude: process.env.CLAUDE_MODEL || 'anthropic/claude-haiku-5.5',
   perplexity: process.env.PERPLEXITY_MODEL || 'perplexity/sonar',
 };
+const DRAFT_MODEL = process.env.DRAFT_MODEL || 'openai/gpt-6.2-sol';
+// Copying names out of an answer is simple and runs 45 times per check, so it stays on a small, cheap model.
 const HELPER_MODEL = process.env.HELPER_MODEL || 'openai/gpt-6-luna';
 
 /** Canned answers for working on the interface without spending anything. Never available in production. */
@@ -25,8 +27,9 @@ export interface Draft {
 export async function draftPlan(domain: string, about: string): Promise<Draft> {
   if (SAMPLE_MODE) return sample.draft(domain);
   const { output } = await generateText({
-    model: HELPER_MODEL,
-    abortSignal: AbortSignal.timeout(40_000),
+    model: DRAFT_MODEL,
+    reasoning: 'medium',
+    abortSignal: AbortSignal.timeout(60_000),
     maxRetries: 1,
     output: Output.object({
       schema: z.object({
@@ -58,14 +61,15 @@ async function ask(engine: Engine, question: string): Promise<{ text: string; so
   const common = {
     model: MODELS[engine],
     prompt: question,
-    maxOutputTokens: 2_500,
+    // Reasoning counts toward this limit, so it needs room beyond the visible answer.
+    maxOutputTokens: engine === 'chatgpt' ? 8_000 : 2_500,
     maxRetries: 1,
-    abortSignal: AbortSignal.timeout(60_000),
+    abortSignal: AbortSignal.timeout(75_000),
   };
   // Nothing but the question is sent: any added instruction would change what gets recommended.
   const result =
     engine === 'chatgpt'
-      ? await generateText({ ...common, reasoning: 'low', tools: { web_search: openai.tools.webSearch({ searchContextSize: 'low' }) }, toolChoice: { type: 'tool', toolName: 'web_search' } })
+      ? await generateText({ ...common, reasoning: 'medium', tools: { web_search: openai.tools.webSearch({ searchContextSize: 'low' }) }, toolChoice: { type: 'tool', toolName: 'web_search' } })
       : engine === 'claude'
         ? await generateText({ ...common, tools: { web_search: anthropic.tools.webSearch_20250305({ maxUses: 1 }) } })
         : await generateText(common);
