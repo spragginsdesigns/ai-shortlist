@@ -147,7 +147,7 @@ export function Checker() {
           </ol>
           {alert}
           <div className="actions">
-            <button className="primary" disabled={busy}>{busy ? 'Starting' : 'Ask the AIs'}</button>
+            <button className="primary" disabled={busy}>{busy ? 'Starting' : 'Ask ChatGPT'}</button>
             <button type="button" className="quiet" disabled={busy} onClick={() => { setPlan(null); setError(''); }}>Use a different site</button>
           </div>
         </form>
@@ -159,7 +159,7 @@ export function Checker() {
     <section className="stage opening split">
       <div>
       <h1 ref={heading} tabIndex={-1}>When buyers ask AI what to use, does it say you?</h1>
-      <p className="lede">Enter your site. ChatGPT, Claude and Perplexity answer {TOTAL_ANSWERS} times between them, and you see who they pick.</p>
+      <p className="lede">Enter your site. ChatGPT answers your buyers&rsquo; questions {TOTAL_ANSWERS} times, and you see who it picks.</p>
       <form onSubmit={start} className="ask">
         <label htmlFor="domain">Your website</label>
         <div className="field">

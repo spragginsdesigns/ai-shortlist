@@ -21,7 +21,7 @@ export function Grid({ brand, questions, answers, onPick }: Props) {
   return (
     <div className="sheet">
       <table className="grid">
-        <caption className="sr">Whether each AI mentioned {brand}, for each question and try</caption>
+        <caption className="sr">Whether ChatGPT mentioned {brand}, for each question and try</caption>
         <thead>
           <tr>
             <th scope="col">Question</th>
@@ -62,9 +62,9 @@ export function Grid({ brand, questions, answers, onPick }: Props) {
 }
 
 const EXAMPLE = [
-  { question: 'Best invoicing app for freelancers?', marks: 'tmm aaa ttm' },
-  { question: 'Simplest way to bill clients monthly?', marks: 'mam aaa mtm' },
-  { question: 'Which invoice tool is free to start?', marks: 'aaa ama aam' },
+  { question: 'Best invoicing app for freelancers?', marks: 'tmm' },
+  { question: 'Simplest way to bill clients monthly?', marks: 'mam' },
+  { question: 'Which invoice tool is free to start?', marks: 'aaa' },
 ];
 const CODES: Record<string, Outcome> = { t: 'top', m: 'mentioned', a: 'absent' };
 

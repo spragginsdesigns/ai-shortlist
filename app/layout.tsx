@@ -9,7 +9,7 @@ const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 export const metadata: Metadata = {
   metadataBase: new URL(host ? `https://${host}` : 'http://localhost:3000'),
   title: { default: 'AI Shortlist: does AI recommend you?', template: '%s | AI Shortlist' },
-  description: 'See whether ChatGPT, Claude and Perplexity recommend your product, who they pick instead, and every answer behind the numbers.',
+  description: 'See whether ChatGPT recommends your product, who it picks instead, and every answer behind the numbers.',
 };
 export const viewport: Viewport = { themeColor: '#ffc62e' };
 
@@ -23,7 +23,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         </header>
         {children}
         <footer className="foot">
-          <p>Built by <a href="https://spragginsdesigns.xyz">Austin Spraggins</a>. Not affiliated with OpenAI, Anthropic or Perplexity.</p>
+          <p>Built by <a href="https://spragginsdesigns.xyz">Austin Spraggins</a>. Not affiliated with OpenAI.</p>
         </footer>
       </body>
     </html>

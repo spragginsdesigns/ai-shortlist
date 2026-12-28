@@ -30,7 +30,6 @@ test('outcome separates first pick, mention and absence', () => {
 test('failed answers are left out of the percentages', () => {
   const answers = [answer({ outcome: 'top' }), answer({ outcome: 'mentioned' }), answer({}), answer({ outcome: 'failed' })];
   assert.deepEqual(score(answers), { counted: 3, mentioned: 2, top: 1 });
-  assert.deepEqual(score(answers, 'claude'), { counted: 0, mentioned: 0, top: 0 });
 });
 
 test('rivals leave out the brand and rank by number of answers', () => {

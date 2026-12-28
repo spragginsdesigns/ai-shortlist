@@ -8,7 +8,7 @@ import { ENGINES, QUESTION_COUNT, RUNS, TOTAL_ANSWERS, type Answer, type CheckEv
 
 export const maxDuration = 300;
 
-// 45 answers in three waves, each at most 95 seconds, fits inside maxDuration.
+// All 15 answers are asked for together, and each takes at most 95 seconds.
 const AT_ONCE = 15;
 const ENOUGH_ANSWERS = Math.ceil(TOTAL_ANSWERS * 0.6);
 
@@ -27,7 +27,7 @@ export async function POST(request: Request) {
     plan = await getPlan(planId);
     if (!plan) return fail(404, 'These questions have expired. Enter the site again to start over.');
     const named = questions.findIndex((q) => mentionsBrand(q, plan!.brand, plan!.domain));
-    if (named >= 0) return fail(400, `Question ${named + 1} names ${plan.brand}. Take the name out, or the AIs will always mention it.`);
+    if (named >= 0) return fail(400, `Question ${named + 1} names ${plan.brand}. Take the name out, or ChatGPT will always mention it.`);
 
     const recent = await recentReportId(plan.domain, questions);
     if (recent) return Response.json({ id: recent });
@@ -67,7 +67,7 @@ export async function POST(request: Request) {
         await Promise.all(Array.from({ length: AT_ONCE }, worker));
         if (!open) return;
         if (answers.filter((a) => a.outcome !== 'failed').length < ENOUGH_ANSWERS) {
-          send({ type: 'error', message: 'Too many of the AIs failed to answer for a fair result, so we stopped. Please try again later.' });
+          send({ type: 'error', message: 'Too many answers failed for a fair result, so we stopped. Please try again later.' });
         } else {
           const id = randomBytes(9).toString('base64url');
           await saveReport({ id, createdAt: new Date().toISOString(), domain, brand, questions, models: MODELS, answers });

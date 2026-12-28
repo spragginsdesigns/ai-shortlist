@@ -22,7 +22,7 @@ assert.equal((await check(plan.questions, '00000000-0000-4000-8000-000000000000'
 
 const run = await check(plan.questions);
 const events = (await run.text()).trim().split('\n').map((line) => JSON.parse(line));
-assert.equal(events.filter((e) => e.type === 'answer').length, 45);
+assert.equal(events.filter((e) => e.type === 'answer').length, 15);
 const { id } = events.at(-1);
 assert.match(id, /^[\w-]{12}$/);
 assert.deepEqual(await (await check(plan.questions)).json(), { id }, 'the same check reuses its report');

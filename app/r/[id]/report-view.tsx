@@ -42,7 +42,7 @@ export function ReportView({ report }: { report: Report }) {
   return (
     <main>
       <section className="stage">
-        <h1 className="medium">AI named {brand} in {total.mentioned} of {plural(total.counted, 'answer')}</h1>
+        <h1 className="medium">ChatGPT named {brand} in {total.mentioned} of {plural(total.counted, 'answer')}</h1>
         <p className="lede">
           It was the first pick in {total.top}.{' '}
           {others[0] && <>The name that came up most among everyone else was {others[0].name}, in {plural(others[0].answers, 'answer')}.</>}
@@ -60,7 +60,7 @@ export function ReportView({ report }: { report: Report }) {
 
       <div className="body">
         <section aria-labelledby="by-ai">
-          <h2 id="by-ai">Which AIs know you</h2>
+          <h2 id="by-ai">Does ChatGPT know you</h2>
           <table className="facts">
             <thead><tr><th scope="col">AI</th><th scope="col">Named you</th><th scope="col">Picked you first</th></tr></thead>
             <tbody>
@@ -80,7 +80,7 @@ export function ReportView({ report }: { report: Report }) {
         </section>
 
         <section aria-labelledby="rivals">
-          <h2 id="rivals">Who else they recommend</h2>
+          <h2 id="rivals">Who else it recommends</h2>
           {others.length === 0 ? <p>None of the answers recommended anyone else by name.</p> : (
             <table className="facts">
               <thead><tr><th scope="col">Name</th><th scope="col">Named in</th><th scope="col">Picked first</th></tr></thead>
@@ -102,7 +102,7 @@ export function ReportView({ report }: { report: Report }) {
 
         <section aria-labelledby="pages" className="wide">
           <h2 id="pages">Pages behind the answers</h2>
-          <p>These are the pages each AI cited or found in its search. Being covered on the ones that come up most is a sensible place to start.</p>
+          <p>These are the pages ChatGPT cited or found in its search. Being covered on the ones that come up most is a sensible place to start.</p>
           {pages.length === 0 ? <p>No pages were returned with these answers.</p> : (
             <ul className="pages">
               {pages.slice(0, 20).map((p) => (
@@ -127,7 +127,7 @@ export function ReportView({ report }: { report: Report }) {
                 <span>{questions[a.question]}</span>
                 <small>{ENGINE_NAMES[a.engine]}, try {a.run + 1}</small>
               </summary>
-              {a.outcome === 'failed' ? <p>This AI didn&rsquo;t answer in time. It isn&rsquo;t counted in any number.</p> : (
+              {a.outcome === 'failed' ? <p>ChatGPT didn&rsquo;t answer in time. It isn&rsquo;t counted in any number.</p> : (
                 <>
                   <p className="count">{a.picks.length ? `Recommended: ${a.picks.join(', ')}` : 'Recommended no one by name'}</p>
                   <div className="raw">{a.text}</div>

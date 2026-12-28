@@ -14,8 +14,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!report) return { title: 'Report not found', robots: { index: false } };
   const { mentioned, counted } = score(report.answers);
   return {
-    title: `${report.brand}: named in ${mentioned} of ${counted} AI answers`,
-    description: `How often ChatGPT, Claude and Perplexity recommend ${report.brand}, and who they pick instead.`,
+    title: `${report.brand}: named in ${mentioned} of ${counted} ChatGPT answers`,
+    description: `How often ChatGPT recommends ${report.brand}, and who it picks instead.`,
     robots: { index: false },
   };
 }

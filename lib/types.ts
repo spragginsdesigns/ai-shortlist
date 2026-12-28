@@ -1,10 +1,8 @@
-export const ENGINES = ['chatgpt', 'claude', 'perplexity'] as const;
+export const ENGINES = ['chatgpt'] as const;
 export type Engine = (typeof ENGINES)[number];
 
 export const ENGINE_NAMES: Record<Engine, string> = {
   chatgpt: 'ChatGPT',
-  claude: 'Claude',
-  perplexity: 'Perplexity',
 };
 
 export const QUESTION_COUNT = 5;
